@@ -1002,9 +1002,13 @@
 
     window.addEventListener('resize', resize);
 
-    // --- Профиль игрока и синхронизация таблицы лидеров ---
-    let bestScore = Number(localStorage.getItem('monkey_jetpack_best') || 0);
-    bestVal.textContent = bestScore;
+    // --- Профиль игрока и синхронизация таблицы лидеров (приоритет только у Google Таблицы) ---
+    try {
+      localStorage.removeItem('monkey_jetpack_best');
+    } catch (_) {}
+
+    let bestScore = 0;
+    bestVal.textContent = '0';
 
     const tgUser = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
     const savedWebId = localStorage.getItem('monkey_jetpack_uid') || `web_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
@@ -1044,12 +1048,10 @@
 
     function syncMyRecordFromTable() {
       const myRow = leaderboardEntries.find((r) => r.id === playerProfile.id);
-      if (myRow) {
-        bestScore = Math.max(bestScore, Number(myRow.apples || 0));
-        localStorage.setItem('monkey_jetpack_best', String(bestScore));
-        bestVal.textContent = bestScore;
-        finalBest.textContent = bestScore;
-      }
+      const tableBest = myRow ? Number(myRow.apples || 0) : 0;
+      bestScore = tableBest;
+      bestVal.textContent = bestScore;
+      finalBest.textContent = bestScore;
     }
 
     function replaceLeaderboard(records) {
@@ -1069,6 +1071,21 @@
         }
       });
       leaderboardEntries = Array.from(byId.values()).sort((a, b) => b.apples - a.apples);
+      syncMyRecordFromTable();
+    }
+
+    function upsertLocalLeaderboard(record) {
+      const idx = leaderboardEntries.findIndex((r) => r.id === record.id);
+      if (idx >= 0) {
+        leaderboardEntries[idx] = {
+          ...leaderboardEntries[idx],
+          ...record,
+          apples: Math.max(leaderboardEntries[idx].apples, record.apples)
+        };
+      } else {
+        leaderboardEntries.push(record);
+      }
+      leaderboardEntries.sort((a, b) => b.apples - a.apples);
       syncMyRecordFromTable();
     }
 
@@ -1151,16 +1168,10 @@
     async function fetchLeaderboard() {
       const url = (GOOGLE_SHEET_API_URL || '').trim();
       if (!url) {
-        if (bestScore > 0) {
-          upsertLocalLeaderboard({
-            id: playerProfile.id,
-            name: playerProfile.name,
-            apples: bestScore,
-            isTelegram: playerProfile.isTelegram
-          });
-        }
-        leaderboardStatus.textContent = '● Локальная таблица рекордов';
-        leaderboardStatus.className = 'sync-status';
+        leaderboardEntries = [];
+        syncMyRecordFromTable();
+        leaderboardStatus.textContent = '● Рейтинг временно недоступен';
+        leaderboardStatus.className = 'sync-status error';
         renderLeaderboardTable();
         return;
       }
@@ -1185,6 +1196,8 @@
           return;
         }
       } catch (_) {
+        leaderboardEntries = [];
+        syncMyRecordFromTable();
         leaderboardStatus.textContent = '● Не удалось загрузить рейтинг';
         leaderboardStatus.className = 'sync-status error';
       }
@@ -1379,7 +1392,6 @@
       const finalInt = Math.floor(score);
       if (finalInt > bestScore) {
         bestScore = finalInt;
-        localStorage.setItem('monkey_jetpack_best', String(bestScore));
       }
 
       saveScoreToLeaderboard(finalInt);
