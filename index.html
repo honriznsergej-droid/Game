@@ -56,9 +56,9 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      min-width: 160px;
-      max-width: 240px;
-      width: 44%;
+      min-width: 150px;
+      max-width: 230px;
+      width: 42%;
     }
 
     .energy-box {
@@ -104,7 +104,7 @@
 
     .hud-icon-btn {
       pointer-events: auto;
-      width: 42px;
+      width: 40px;
       height: 44px;
       border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.18);
@@ -130,13 +130,23 @@
     }
 
     .stat-pill {
+      pointer-events: auto;
       background: rgba(15, 22, 36, 0.72);
       border: 1px solid rgba(255, 255, 255, 0.18);
       backdrop-filter: blur(8px);
       border-radius: 12px;
-      padding: 8px 11px;
+      padding: 8px 10px;
       text-align: right;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .stat-pill.clickable {
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .stat-pill.clickable:active {
+      transform: scale(0.95);
     }
 
     .stat-title {
@@ -158,8 +168,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      background: rgba(10, 15, 26, 0.55);
+      padding: 16px;
+      background: rgba(10, 15, 26, 0.6);
       backdrop-filter: blur(6px);
       z-index: 20;
       transition: opacity 0.2s ease;
@@ -172,13 +182,15 @@
 
     .card {
       width: 100%;
-      max-width: 380px;
-      background: rgba(20, 29, 48, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      max-width: 400px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: rgba(20, 29, 48, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 22px;
-      padding: 24px 20px;
+      padding: 22px 18px;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     }
 
     .badge {
@@ -196,16 +208,79 @@
     }
 
     h1 {
-      font-size: 24px;
+      font-size: 23px;
       font-weight: 800;
       margin-bottom: 8px;
     }
 
     p.desc {
-      font-size: 14px;
+      font-size: 13.5px;
       line-height: 1.45;
       color: rgba(255, 255, 255, 0.82);
-      margin-bottom: 18px;
+      margin-bottom: 14px;
+    }
+
+    .profile-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 209, 102, 0.28);
+      border-radius: 14px;
+      padding: 8px 10px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .profile-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .profile-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: rgba(255, 209, 102, 0.8);
+    }
+
+    .profile-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid transparent;
+      color: #ffe28a;
+      font-size: 13px;
+      font-weight: 800;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .profile-input:focus {
+      border-bottom-color: #ffd166;
+    }
+
+    .btn-small {
+      border: 1px solid rgba(255, 209, 102, 0.45);
+      background: rgba(255, 209, 102, 0.16);
+      color: #ffd166;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .btn-small:active {
+      transform: scale(0.95);
     }
 
     .btn-primary {
@@ -226,18 +301,40 @@
       transform: scale(0.97);
     }
 
+    .btn-share {
+      width: 100%;
+      margin-bottom: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #bae6fd;
+      background: rgba(14, 165, 233, 0.18);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .btn-share:active {
+      transform: scale(0.97);
+    }
+
     .final-stats {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 12px;
     }
 
     .final-box {
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 14px;
-      padding: 12px;
+      padding: 10px;
     }
 
     .final-box .num {
@@ -251,6 +348,135 @@
       opacity: 0.75;
       margin-top: 2px;
     }
+
+    /* Стили модального окна рейтинга в виде таблицы */
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .modal-title {
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffd166;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .icon-circle-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffd166;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sync-status {
+      font-size: 11px;
+      font-weight: 700;
+      text-align: left;
+      margin-bottom: 10px;
+      color: #52b788;
+    }
+
+    .sync-status.loading {
+      color: #90e0ef;
+    }
+
+    .sync-status.error {
+      color: #ff8fa3;
+    }
+
+    .table-wrap {
+      max-height: 52vh;
+      overflow-y: auto;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(10, 15, 26, 0.55);
+    }
+
+    table.lb-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    table.lb-table thead th {
+      position: sticky;
+      top: 0;
+      background: rgba(26, 37, 61, 0.98);
+      color: rgba(255, 209, 102, 0.88);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 10px 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      z-index: 2;
+    }
+
+    table.lb-table tbody tr {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    table.lb-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    table.lb-table tbody tr.me-row {
+      background: rgba(255, 209, 102, 0.18);
+    }
+
+    table.lb-table td {
+      padding: 9px 8px;
+      vertical-align: middle;
+    }
+
+    .col-rank {
+      width: 42px;
+      text-align: center;
+      font-weight: 900;
+      color: #ffd166;
+    }
+
+    .col-player {
+      font-weight: 800;
+      color: #fff;
+      max-width: 165px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .col-rank-badge {
+      font-size: 14px;
+      text-align: center;
+      width: 44px;
+    }
+
+    .col-score {
+      text-align: right;
+      font-weight: 900;
+      color: #ffd166;
+      white-space: nowrap;
+      width: 74px;
+    }
   </style>
 </head>
 <body>
@@ -261,7 +487,7 @@
       <div class="hud-left">
         <div class="energy-box">
           <div class="energy-label">
-            <span>⚡ ЭНЕРГИЯ ПРОПЕЛЛЕРА</span>
+            <span>⚡ ЭНЕРГИЯ</span>
             <span id="energyText">100%</span>
           </div>
           <div class="energy-track">
@@ -276,25 +502,39 @@
           <div class="stat-title">Бананы</div>
           <div class="stat-value" id="scoreVal">0</div>
         </div>
-        <div class="stat-pill">
-          <div class="stat-title">Рекорд</div>
+        <div class="stat-pill clickable" id="hudLeaderboardBtn" title="Открыть таблицу рекордов">
+          <div class="stat-title">🏆 Топ</div>
           <div class="stat-value" id="bestVal">0</div>
         </div>
       </div>
     </div>
 
+    <!-- Стартовый экран -->
     <div class="overlay" id="startOverlay">
       <div class="card">
         <div class="badge">Telegram Mini App</div>
         <h1 id="greetingTitle">Полёт на пропеллере</h1>
         <p class="desc">
           <b>Зажми экран</b> (или пробел), чтобы раскрутить пропеллер и набрать высоту.
-          <b>Отпусти</b>, чтобы плавно планировать вниз. Лови бананы 🍌 — они восстанавливают энергию!
+          <b>Отпусти</b>, чтобы планировать вниз. Лови бананы 🍌 — они заряжают батарею!
         </p>
+
+        <div class="profile-bar">
+          <div class="profile-info">
+            <span id="profileIcon" style="font-size: 18px;">👤</span>
+            <div style="min-width: 0; flex: 1;">
+              <div class="profile-label" id="profileLabel">Игрок в рейтинге</div>
+              <input class="profile-input" id="playerNameInput" type="text" maxlength="24" placeholder="Введи свой ник..." />
+            </div>
+          </div>
+          <button class="btn-small" id="openLeaderboardStartBtn" type="button">🏆 Рейтинг</button>
+        </div>
+
         <button class="btn-primary" id="startBtn">ПОЛЕТЕЛИ!</button>
       </div>
     </div>
 
+    <!-- Экран окончания игры -->
     <div class="overlay hidden" id="gameOverOverlay">
       <div class="card">
         <div class="badge">Полёт завершён</div>
@@ -307,16 +547,66 @@
           </div>
           <div class="final-box">
             <div class="num" id="finalBest">0</div>
-            <div class="lbl">ЛУЧШИЙ СЧЁТ</div>
+            <div class="lbl">РЕКОРД В ТАБЛИЦЕ</div>
           </div>
         </div>
+
+        <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+          <button class="btn-share" id="shareTgBtn" type="button" style="margin-bottom: 0; flex: 1;">
+            <span>📢</span>
+            <span>Поделиться в Telegram</span>
+          </button>
+          <button class="btn-small" id="openLeaderboardEndBtn" type="button" style="padding: 10px 12px;">
+            🏆 Топ
+          </button>
+        </div>
+
         <button class="btn-primary" id="restartBtn">ИГРАТЬ СНОВА</button>
+      </div>
+    </div>
+
+    <!-- Модальное окно рейтинга в виде таблицы -->
+    <div class="overlay hidden" id="leaderboardOverlay" style="z-index: 35;">
+      <div class="card" style="max-width: 430px;">
+        <div class="modal-header">
+          <div class="modal-title">🏆 ТАБЛИЦА ЛИДЕРОВ</div>
+          <div class="modal-actions">
+            <button class="icon-circle-btn" id="refreshLeaderboardBtn" type="button" title="Обновить">↻</button>
+            <button class="icon-circle-btn" id="closeLeaderboardBtn" type="button" title="Закрыть">✕</button>
+          </div>
+        </div>
+        <div class="sync-status loading" id="leaderboardStatus">● Загрузка рейтинга...</div>
+
+        <div class="table-wrap">
+          <table class="lb-table">
+            <thead>
+              <tr>
+                <th style="text-align: center;">#</th>
+                <th>Игрок</th>
+                <th style="text-align: center;">Спутник</th>
+                <th style="text-align: right;">Бананы</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardTableBody">
+              <tr>
+                <td colspan="4" style="text-align: center; padding: 24px; opacity: 0.7;">Загрузка таблицы...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
     const SPRITE_URL = 'https://honriznsergej-droid.github.io/Game-2/monkey.png';
+
+    /**
+     * Ссылка на Google Apps Script для таблицы рекордов этой игры
+     * (можно указать ссылку от новой Google Таблицы)
+     */
+    const GOOGLE_SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbzXm92CRUXKidl6kA7sa03zgwmW4qWLpEz2DL5ObhhzC7354AoZ3zFMUrfTzDan-sBg/exec';
+    const TELEGRAM_BOT_USERNAME = '@HerculesApp';
 
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) {
@@ -511,6 +801,20 @@
     const startBtn = document.getElementById('startBtn');
     const restartBtn = document.getElementById('restartBtn');
 
+    // Элементы профиля и таблицы рейтинга
+    const playerNameInput = document.getElementById('playerNameInput');
+    const profileIcon = document.getElementById('profileIcon');
+    const profileLabel = document.getElementById('profileLabel');
+    const hudLeaderboardBtn = document.getElementById('hudLeaderboardBtn');
+    const openLeaderboardStartBtn = document.getElementById('openLeaderboardStartBtn');
+    const openLeaderboardEndBtn = document.getElementById('openLeaderboardEndBtn');
+    const leaderboardOverlay = document.getElementById('leaderboardOverlay');
+    const refreshLeaderboardBtn = document.getElementById('refreshLeaderboardBtn');
+    const closeLeaderboardBtn = document.getElementById('closeLeaderboardBtn');
+    const leaderboardStatus = document.getElementById('leaderboardStatus');
+    const leaderboardTableBody = document.getElementById('leaderboardTableBody');
+    const shareTgBtn = document.getElementById('shareTgBtn');
+
     let monkeySprite = null;
     let spriteLoaded = false;
 
@@ -567,15 +871,6 @@
     let midBuildings = [];
     let streetProps = [];
 
-    // Спутники на дороге:
-    // 0..99 -> dog (уиппет в красной кофточке)
-    // 100..199 -> sheikh (шейх)
-    // 200..299 -> durov (Павел Дуров)
-    // 300..399 -> camel (верблюд в солнцезащитных очках)
-    // 400..499 -> cyber_guard (кибер-страж Дубая)
-    // 500..599 -> musk (Илон Маск с ракетой)
-    // 600..699 -> genie (золотой джинн)
-    // 700+ -> gorilla_king (Король бананов)
     const streetCompanion = {
       x: 260,
       dir: 1,
@@ -595,6 +890,21 @@
       if (pts >= 200) return 'durov';
       if (pts >= 100) return 'sheikh';
       return 'dog';
+    }
+
+    function getCompanionBadgeByScore(pts) {
+      const role = getCompanionRoleByScore(pts);
+      const icons = {
+        dog: '🐕',
+        sheikh: '👳‍♂️',
+        durov: '🕶️',
+        camel: '🐪',
+        cyber_guard: '🤖',
+        musk: '🚀',
+        genie: '🧞',
+        gorilla_king: '👑'
+      };
+      return icons[role] || '🐕';
     }
 
     function setCompanionRole(newRole, announce = true) {
@@ -692,8 +1002,292 @@
 
     window.addEventListener('resize', resize);
 
+    // --- Профиль игрока и синхронизация таблицы лидеров ---
     let bestScore = Number(localStorage.getItem('monkey_jetpack_best') || 0);
     bestVal.textContent = bestScore;
+
+    const tgUser = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
+    const savedWebId = localStorage.getItem('monkey_jetpack_uid') || `web_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+    localStorage.setItem('monkey_jetpack_uid', savedWebId);
+
+    const playerProfile = {
+      id: tgUser && tgUser.id ? `tg_${tgUser.id}` : savedWebId,
+      name: localStorage.getItem('monkey_jetpack_name') || 'Пилот Джунглей',
+      isTelegram: Boolean(tgUser)
+    };
+
+    if (tgUser) {
+      const fullName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ').trim();
+      playerProfile.name = tgUser.username ? `@${tgUser.username}` : (fullName || `Пилот #${tgUser.id}`);
+      playerNameInput.value = playerProfile.name;
+      playerNameInput.readOnly = true;
+      profileIcon.textContent = '✈️';
+      profileLabel.textContent = 'Telegram профиль';
+    } else {
+      playerNameInput.value = playerProfile.name;
+      playerNameInput.addEventListener('input', () => {
+        const clean = playerNameInput.value.trim();
+        playerProfile.name = clean || 'Пилот Джунглей';
+        localStorage.setItem('monkey_jetpack_name', playerProfile.name);
+      });
+    }
+
+    let leaderboardEntries = [];
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function syncMyRecordFromTable() {
+      const myRow = leaderboardEntries.find((r) => r.id === playerProfile.id);
+      if (myRow) {
+        bestScore = Math.max(bestScore, Number(myRow.apples || 0));
+        localStorage.setItem('monkey_jetpack_best', String(bestScore));
+        bestVal.textContent = bestScore;
+        finalBest.textContent = bestScore;
+      }
+    }
+
+    function replaceLeaderboard(records) {
+      if (!Array.isArray(records)) return;
+      const byId = new Map();
+      records.forEach((item) => {
+        if (!item || !item.id) return;
+        const val = Number(item.apples ?? item.score ?? 0);
+        const prev = byId.get(item.id);
+        if (!prev || val >= prev.apples) {
+          byId.set(item.id, {
+            id: String(item.id),
+            name: String(item.name || 'Пилот Джунглей'),
+            apples: val,
+            isTelegram: Boolean(item.isTelegram)
+          });
+        }
+      });
+      leaderboardEntries = Array.from(byId.values()).sort((a, b) => b.apples - a.apples);
+      syncMyRecordFromTable();
+    }
+
+    function upsertLocalLeaderboard(record) {
+      const idx = leaderboardEntries.findIndex((r) => r.id === record.id);
+      if (idx >= 0) {
+        leaderboardEntries[idx] = {
+          ...leaderboardEntries[idx],
+          ...record,
+          apples: Math.max(leaderboardEntries[idx].apples, record.apples)
+        };
+      } else {
+        leaderboardEntries.push(record);
+      }
+      leaderboardEntries.sort((a, b) => b.apples - a.apples);
+    }
+
+    function renderLeaderboardTable() {
+      if (!leaderboardEntries.length) {
+        leaderboardTableBody.innerHTML = `
+          <tr>
+            <td colspan="4" style="text-align: center; padding: 22px; opacity: 0.72; font-weight: 700;">
+              Пока нет записей. Поставь первый рекорд!
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      leaderboardTableBody.innerHTML = leaderboardEntries.slice(0, 50).map((entry, idx) => {
+        const isMe = entry.id === playerProfile.id;
+        const rankText = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}`;
+        const companionIcon = getCompanionBadgeByScore(entry.apples);
+        const tgIcon = entry.isTelegram ? ' ✈️' : '';
+
+        return `
+          <tr class="${isMe ? 'me-row' : ''}">
+            <td class="col-rank">${rankText}</td>
+            <td class="col-player" title="${escapeHtml(entry.name)}">
+              ${escapeHtml(entry.name)}${tgIcon}${isMe ? ' <span style="color:#ffd166;font-size:11px;">(Вы)</span>' : ''}
+            </td>
+            <td class="col-rank-badge">${companionIcon}</td>
+            <td class="col-score">🍌 ${Number(entry.apples) || 0}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function loadViaJsonp(urlWithParams) {
+      return new Promise((resolve, reject) => {
+        const cbName = `monkey_cb_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
+        const script = document.createElement('script');
+        const timer = setTimeout(() => {
+          cleanup();
+          reject(new Error('JSONP timeout'));
+        }, 7000);
+
+        function cleanup() {
+          clearTimeout(timer);
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+
+        window[cbName] = (data) => {
+          cleanup();
+          resolve(data);
+        };
+
+        script.onerror = () => {
+          cleanup();
+          reject(new Error('JSONP error'));
+        };
+
+        const sep = urlWithParams.includes('?') ? '&' : '?';
+        script.src = `${urlWithParams}${sep}callback=${cbName}&t=${Date.now()}`;
+        document.head.appendChild(script);
+      });
+    }
+
+    async function fetchLeaderboard() {
+      const url = (GOOGLE_SHEET_API_URL || '').trim();
+      if (!url) {
+        if (bestScore > 0) {
+          upsertLocalLeaderboard({
+            id: playerProfile.id,
+            name: playerProfile.name,
+            apples: bestScore,
+            isTelegram: playerProfile.isTelegram
+          });
+        }
+        leaderboardStatus.textContent = '● Локальная таблица рекордов';
+        leaderboardStatus.className = 'sync-status';
+        renderLeaderboardTable();
+        return;
+      }
+
+      leaderboardStatus.textContent = '● Загрузка рейтинга...';
+      leaderboardStatus.className = 'sync-status loading';
+
+      try {
+        let data = null;
+        try {
+          const res = await fetch(`${url}?t=${Date.now()}`, { method: 'GET', redirect: 'follow' });
+          data = await res.json();
+        } catch (_) {
+          data = await loadViaJsonp(url);
+        }
+
+        if (data && Array.isArray(data.records)) {
+          replaceLeaderboard(data.records);
+          leaderboardStatus.textContent = '● Рейтинг загружен';
+          leaderboardStatus.className = 'sync-status';
+          renderLeaderboardTable();
+          return;
+        }
+      } catch (_) {
+        leaderboardStatus.textContent = '● Не удалось загрузить рейтинг';
+        leaderboardStatus.className = 'sync-status error';
+      }
+      renderLeaderboardTable();
+    }
+
+    async function saveScoreToLeaderboard(finalPts) {
+      const displayName = (playerNameInput.value.trim() || playerProfile.name || 'Пилот Джунглей').slice(0, 24);
+      playerProfile.name = displayName;
+      const bestPts = Math.max(Number(finalPts || 0), bestScore);
+
+      const record = {
+        id: playerProfile.id,
+        name: displayName,
+        apples: bestPts,
+        hero: 'monkey_jetpack',
+        isTelegram: playerProfile.isTelegram
+      };
+
+      upsertLocalLeaderboard(record);
+      renderLeaderboardTable();
+
+      const url = (GOOGLE_SHEET_API_URL || '').trim();
+      if (!url) return;
+
+      const params = new URLSearchParams({
+        action: 'save',
+        id: record.id,
+        name: record.name,
+        apples: String(record.apples),
+        hero: record.hero,
+        isTelegram: String(record.isTelegram)
+      });
+
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(record)
+        });
+        const data = await res.json();
+        if (data && Array.isArray(data.records)) {
+          replaceLeaderboard(data.records);
+          renderLeaderboardTable();
+          return;
+        }
+      } catch (_) {
+        try {
+          await fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(record)
+          });
+        } catch (e) {}
+
+        try {
+          const data = await loadViaJsonp(`${url}?${params.toString()}`);
+          if (data && Array.isArray(data.records)) {
+            replaceLeaderboard(data.records);
+            renderLeaderboardTable();
+            return;
+          }
+        } catch (e) {}
+      }
+
+      await fetchLeaderboard();
+    }
+
+    function openLeaderboard() {
+      renderLeaderboardTable();
+      leaderboardOverlay.classList.remove('hidden');
+      fetchLeaderboard();
+    }
+
+    function closeLeaderboard() {
+      leaderboardOverlay.classList.add('hidden');
+    }
+
+    hudLeaderboardBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
+    hudLeaderboardBtn.addEventListener('click', openLeaderboard);
+    openLeaderboardStartBtn.addEventListener('click', openLeaderboard);
+    openLeaderboardEndBtn.addEventListener('click', openLeaderboard);
+    refreshLeaderboardBtn.addEventListener('click', fetchLeaderboard);
+    closeLeaderboardBtn.addEventListener('click', closeLeaderboard);
+    leaderboardOverlay.addEventListener('click', (e) => {
+      if (e.target === leaderboardOverlay) closeLeaderboard();
+    });
+
+    shareTgBtn.addEventListener('click', () => {
+      const lastPts = Math.floor(score);
+      const actualBest = Math.max(lastPts, bestScore);
+      const botHandle = TELEGRAM_BOT_USERNAME.replace(/^@/, '');
+      const text = `🍌 Я собрал ${lastPts} бананов в игре «Monkey Propeller Jetpack»! Мой рекорд: ${actualBest}. Попробуй побить!`;
+      const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(`https://t.me/${botHandle}`)}&text=${encodeURIComponent(text)}`;
+
+      if (tg && typeof tg.openTelegramLink === 'function') {
+        tg.openTelegramLink(shareUrl);
+      } else {
+        window.open(shareUrl, '_blank', 'noopener,noreferrer');
+      }
+    });
 
     let state = 'menu';
     let holding = false;
@@ -769,6 +1363,7 @@
       state = 'playing';
       startOverlay.classList.add('hidden');
       gameOverOverlay.classList.add('hidden');
+      leaderboardOverlay.classList.add('hidden');
       haptic('medium');
     }
 
@@ -786,6 +1381,8 @@
         bestScore = finalInt;
         localStorage.setItem('monkey_jetpack_best', String(bestScore));
       }
+
+      saveScoreToLeaderboard(finalInt);
 
       failReason.textContent = reason;
       finalScore.textContent = finalInt;
@@ -815,7 +1412,7 @@
     }
 
     window.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('button') || e.target.closest('.overlay')) return;
+      if (e.target.closest('button') || e.target.closest('.overlay') || e.target.closest('.stat-pill')) return;
       setHolding(true);
     });
     window.addEventListener('pointerup', () => setHolding(false));
@@ -1276,6 +1873,10 @@
           score += 1;
           player.cymbalTimer = 0.35;
           scoreVal.textContent = String(score);
+          if (score > bestScore) {
+            bestScore = score;
+            bestVal.textContent = bestScore;
+          }
           updateEnergyUI();
           playBananaSound();
           haptic('success');
@@ -1979,7 +2580,6 @@
       ctx.ellipse(0, 2 - bounce, 24, 4.5, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Хвост
       ctx.strokeStyle = '#b07d48';
       ctx.lineWidth = 2.5;
       ctx.beginPath();
@@ -1987,7 +2587,6 @@
       ctx.quadraticCurveTo(-26, -22, -24, -14);
       ctx.stroke();
 
-      // Дальние ноги
       ctx.strokeStyle = '#a8743e';
       ctx.lineWidth = 3.6;
       ctx.lineCap = 'round';
@@ -1998,21 +2597,19 @@
       ctx.lineTo(13 + legSwing, -1);
       ctx.stroke();
 
-      // Туловище с горбом и яркой попоной
       ctx.fillStyle = '#c89254';
       ctx.strokeStyle = '#8c5d2b';
       ctx.lineWidth = 1.6;
       ctx.beginPath();
       ctx.moveTo(-21, -24);
       ctx.quadraticCurveTo(-18, -33, -9, -34);
-      ctx.quadraticCurveTo(-1, -48, 8, -34); // горб
+      ctx.quadraticCurveTo(-1, -48, 8, -34);
       ctx.quadraticCurveTo(16, -32, 18, -23);
       ctx.quadraticCurveTo(2, -17, -21, -24);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
 
-      // Восточная попона на горбу
       ctx.fillStyle = '#d62828';
       ctx.strokeStyle = '#ffd166';
       ctx.lineWidth = 1.4;
@@ -2025,7 +2622,6 @@
       ctx.fill();
       ctx.stroke();
 
-      // Ближние ноги
       ctx.strokeStyle = '#d49e60';
       ctx.lineWidth = 4;
       ctx.beginPath();
@@ -2035,7 +2631,6 @@
       ctx.lineTo(12 - legSwing, -1);
       ctx.stroke();
 
-      // Длинная изогнутая шея и голова
       ctx.save();
       ctx.translate(15, -27);
       ctx.rotate(headNod);
@@ -2048,7 +2643,6 @@
       ctx.quadraticCurveTo(8, -4, 10, -21);
       ctx.stroke();
 
-      // Голова верблюда
       ctx.fillStyle = '#d49e60';
       ctx.strokeStyle = '#8c5d2b';
       ctx.lineWidth = 1.3;
@@ -2057,13 +2651,11 @@
       ctx.fill();
       ctx.stroke();
 
-      // Ушко
       ctx.fillStyle = '#b07d48';
       ctx.beginPath();
       ctx.ellipse(6, -29, 2.5, 4, -0.3, 0, Math.PI * 2);
       ctx.fill();
 
-      // Крутые тёмные очки
       ctx.fillStyle = '#090d16';
       ctx.strokeStyle = '#ffd166';
       ctx.lineWidth = 1.1;
@@ -2072,7 +2664,6 @@
       ctx.fill();
       ctx.stroke();
 
-      // Довольная ухмылка
       ctx.strokeStyle = '#5c3a21';
       ctx.lineWidth = 1.3;
       ctx.beginPath();
@@ -2100,7 +2691,6 @@
       ctx.ellipse(0, 2 - bob, 17, 4.2, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Кибер-ноги с неоновой полосой
       ctx.strokeStyle = '#1e293b';
       ctx.lineWidth = 5.4;
       ctx.lineCap = 'round';
@@ -2111,7 +2701,6 @@
       ctx.lineTo(4 - stepSwing, -3);
       ctx.stroke();
 
-      // Бронированный белый торс полицейского робота Дубая
       ctx.fillStyle = '#f1f5f9';
       ctx.strokeStyle = '#0f172a';
       ctx.lineWidth = 1.6;
@@ -2124,7 +2713,6 @@
       ctx.fill();
       ctx.stroke();
 
-      // Неоновый бирюзовый реактор и нагрудный значок
       ctx.fillStyle = '#00f5d4';
       ctx.beginPath();
       ctx.arc(3, -35, 3.2, 0, Math.PI * 2);
@@ -2133,7 +2721,6 @@
       ctx.fillStyle = '#2b9348';
       ctx.fillRect(-7, -39, 6, 3);
 
-      // Манипулятор (при приветствии отдаёт честь)
       ctx.strokeStyle = '#cbd5e1';
       ctx.lineWidth = 4.6;
       ctx.beginPath();
@@ -2148,7 +2735,6 @@
         ctx.stroke();
       }
 
-      // Футуристичный шлем с сине-красным проблесковым маячком
       ctx.fillStyle = '#f8fafc';
       ctx.strokeStyle = '#0f172a';
       ctx.lineWidth = 1.6;
@@ -2157,13 +2743,11 @@
       ctx.fill();
       ctx.stroke();
 
-      // Светящийся визор
       ctx.fillStyle = '#00bbf9';
       ctx.beginPath();
       ctx.roundRect(-2, -57, 10.5, 5, 2);
       ctx.fill();
 
-      // Полицейский маячок на макушке
       const sirenRed = Math.sin(elapsed * 14) > 0;
       ctx.fillStyle = sirenRed ? '#ff0054' : '#00bbf9';
       ctx.beginPath();
@@ -2189,7 +2773,6 @@
       ctx.ellipse(0, 2 - bob, 16, 4, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Тёмные джинсы и ботинки
       ctx.strokeStyle = '#181c26';
       ctx.lineWidth = 4.8;
       ctx.lineCap = 'round';
@@ -2200,7 +2783,6 @@
       ctx.lineTo(4 - stepSwing, -3);
       ctx.stroke();
 
-      // Чёрная кожаная куртка поверх тёмной футболки
       ctx.fillStyle = '#1b1e26';
       ctx.strokeStyle = '#0b0d12';
       ctx.lineWidth = 1.4;
@@ -2209,7 +2791,6 @@
       ctx.fill();
       ctx.stroke();
 
-      // Молния и воротник куртки
       ctx.strokeStyle = '#64748b';
       ctx.lineWidth = 1.3;
       ctx.beginPath();
@@ -2217,7 +2798,6 @@
       ctx.lineTo(2, -22);
       ctx.stroke();
 
-      // Рука с мини-ракетой SpaceX
       const armLift = isGreeting ? -13 : 0;
       ctx.strokeStyle = '#1b1e26';
       ctx.lineWidth = 4.6;
@@ -2226,7 +2806,6 @@
       ctx.lineTo(13, -29 + armLift);
       ctx.stroke();
 
-      // Мини-ракета в руке
       ctx.save();
       ctx.translate(14, -33 + armLift);
       ctx.fillStyle = '#f8fafc';
@@ -2237,7 +2816,6 @@
       ctx.fill();
       ctx.stroke();
 
-      // Красный нос и стабилизаторы ракеты
       ctx.fillStyle = '#ef233c';
       ctx.beginPath();
       ctx.moveTo(-3, -10);
@@ -2254,13 +2832,11 @@
       }
       ctx.restore();
 
-      // Голова и характерная улыбка
       ctx.fillStyle = '#ecc09c';
       ctx.beginPath();
       ctx.arc(0, -52, 8.2, 0, Math.PI * 2);
       ctx.fill();
 
-      // Тёмно-русые волосы с пробором
       ctx.fillStyle = '#2d2520';
       ctx.beginPath();
       ctx.arc(0, -53.5, 8.5, Math.PI * 0.95, Math.PI * 2.08);
@@ -2268,7 +2844,6 @@
       ctx.closePath();
       ctx.fill();
 
-      // Глаза и хитрая ухмылка
       ctx.fillStyle = '#1e293b';
       ctx.beginPath();
       ctx.arc(4.5, -52.5, 1.3, 0, Math.PI * 2);
@@ -2294,7 +2869,6 @@
       ctx.translate(streetCompanion.x, groundY - 8 + hover);
       ctx.scale(streetCompanion.dir, 1);
 
-      // Волшебное облачко-хвост снизу
       ctx.fillStyle = 'rgba(76, 201, 240, 0.75)';
       ctx.beginPath();
       ctx.arc(-4, 0, 9, 0, Math.PI * 2);
@@ -2302,7 +2876,6 @@
       ctx.arc(0, -10, 8, 0, Math.PI * 2);
       ctx.fill();
 
-      // Могучий бирюзовый торс джинна с золотым поясом
       ctx.fillStyle = '#00b4d8';
       ctx.strokeStyle = '#0077b6';
       ctx.lineWidth = 1.5;
@@ -2315,11 +2888,9 @@
       ctx.fill();
       ctx.stroke();
 
-      // Золотой пояс и браслеты
       ctx.fillStyle = '#ffd166';
       ctx.fillRect(-7.5, -20, 15, 5);
 
-      // Руки (при приветствии радостно поднимает обе/одну руку с искрами)
       ctx.strokeStyle = '#00b4d8';
       ctx.lineWidth = 5;
       ctx.lineCap = 'round';
@@ -2334,13 +2905,11 @@
       }
       ctx.stroke();
 
-      // Голова, бородка и тюрбан с рубином
       ctx.fillStyle = '#00b4d8';
       ctx.beginPath();
       ctx.arc(0, -52, 8, 0, Math.PI * 2);
       ctx.fill();
 
-      // Острая бородка джинна
       ctx.fillStyle = '#111827';
       ctx.beginPath();
       ctx.moveTo(2, -46);
@@ -2349,7 +2918,6 @@
       ctx.closePath();
       ctx.fill();
 
-      // Пышный золотой тюрбан с рубином
       ctx.fillStyle = '#ffd166';
       ctx.strokeStyle = '#b56500';
       ctx.lineWidth = 1.3;
@@ -2384,7 +2952,6 @@
       ctx.ellipse(0, 2 - bob, 22, 5, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Мощные ноги в брюках смокинга
       ctx.strokeStyle = '#11131a';
       ctx.lineWidth = 7.5;
       ctx.lineCap = 'round';
@@ -2395,7 +2962,6 @@
       ctx.lineTo(6 - stepSwing, -3);
       ctx.stroke();
 
-      // Широкий торс гориллы в чёрном смокинге и белой манишке
       ctx.fillStyle = '#161922';
       ctx.strokeStyle = '#090a0f';
       ctx.lineWidth = 1.6;
@@ -2404,7 +2970,6 @@
       ctx.fill();
       ctx.stroke();
 
-      // Белая рубашка и красная бабочка
       ctx.fillStyle = '#ffffff';
       ctx.beginPath();
       ctx.moveTo(-1, -53);
@@ -2424,7 +2989,6 @@
       ctx.closePath();
       ctx.fill();
 
-      // Могучая рука (при приветствии поднимает вверх)
       ctx.strokeStyle = '#161922';
       ctx.lineWidth = 7;
       ctx.beginPath();
@@ -2438,7 +3002,6 @@
       }
       ctx.stroke();
 
-      // Голова гориллы
       ctx.fillStyle = '#2b2623';
       ctx.beginPath();
       ctx.arc(1, -61, 11, 0, Math.PI * 2);
@@ -2449,7 +3012,6 @@
       ctx.ellipse(4, -59, 7, 6, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Золотая корона на макушке
       ctx.fillStyle = '#ffd166';
       ctx.strokeStyle = '#9c6600';
       ctx.lineWidth = 1.4;
@@ -3079,6 +3641,8 @@
     window.onload = function () {
       resize();
       resetGame();
+      fetchLeaderboard();
+      setInterval(fetchLeaderboard, 20000);
       requestAnimationFrame(loop);
     };
   </script>
